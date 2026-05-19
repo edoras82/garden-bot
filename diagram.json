@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "author": "garden-bot",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": -180,
+      "left": 100,
+      "attrs": { "distance": "120" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "wheelL",
+      "top": 100,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "wheelR",
+      "top": 100,
+      "left": -120,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "brush",
+      "top": 220,
+      "left": -190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledStatus",
+      "top": -120,
+      "left": 280,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledClean",
+      "top": -60,
+      "left": 280,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rStatus",
+      "top": -120,
+      "left": 200,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rClean",
+      "top": -60,
+      "left": 200,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 250,
+      "left": 200,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "sonar:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "sonar:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sonar:TRIG", "esp:6", "green", [ "v0" ] ],
+    [ "sonar:ECHO", "esp:7", "blue", [ "v0" ] ],
+
+    [ "wheelL:V+", "esp:5V", "red", [ "v0" ] ],
+    [ "wheelL:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "wheelL:PWM", "esp:15", "green", [ "v0" ] ],
+
+    [ "wheelR:V+", "esp:5V", "red", [ "v0" ] ],
+    [ "wheelR:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "wheelR:PWM", "esp:16", "green", [ "v0" ] ],
+
+    [ "brush:V+", "esp:5V", "red", [ "v0" ] ],
+    [ "brush:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "brush:PWM", "esp:17", "green", [ "v0" ] ],
+
+    [ "esp:2", "rStatus:1", "green", [ "v0" ] ],
+    [ "rStatus:2", "ledStatus:A", "green", [ "v0" ] ],
+    [ "ledStatus:C", "esp:GND.1", "black", [ "v0" ] ],
+
+    [ "esp:4", "rClean:1", "blue", [ "v0" ] ],
+    [ "rClean:2", "ledClean:A", "blue", [ "v0" ] ],
+    [ "ledClean:C", "esp:GND.1", "black", [ "v0" ] ],
+
+    [ "esp:5", "btn:1.l", "yellow", [ "v0" ] ],
+    [ "btn:2.r", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

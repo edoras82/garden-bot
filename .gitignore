@@ -1,0 +1,14 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Build artifacts
+*.bin
+*.elf
+*.o
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
