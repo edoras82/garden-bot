@@ -1,13 +1,10 @@
 #include <Arduino.h>
-
-#include "Config.h"
 #include "RobotController.h"
 
-RobotController robot;
+// Istanza globale del robot (static per evitare inizializzazione dinamica)
+static RobotController robot;
 
 void setup() {
-  Serial.begin(cfg::SERIAL_BAUD);
-  delay(200);
   robot.begin();
 }
 
