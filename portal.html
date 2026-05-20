@@ -109,7 +109,7 @@ svg.gauge{width:100%;height:auto}
 .map-bar button:hover{background:#f0f0f0}
 canvas#map{
   flex:1;border:1px solid var(--border);border-radius:8px;
-  background:#f8fdf9;display:block;width:100%;
+  background:#ffffff;display:block;width:100%;
 }
 
 /* Sonar grid */
@@ -564,11 +564,11 @@ function drawMap() {
   var ctx = mapCtx;
   var W = mapCanvas.width, H = mapCanvas.height;
 
-  ctx.fillStyle = '#030805';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0,0,W,H);
 
   /* Griglia */
-  ctx.strokeStyle = '#0a140a'; ctx.lineWidth = 1;
+  ctx.strokeStyle = '#dde8dd'; ctx.lineWidth = 1;
   for (var i=0; i<=AREA; i++) {
     var a=w2c(i,0), b=w2c(i,AREA);
     ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
@@ -577,7 +577,7 @@ function drawMap() {
   }
 
   /* Etichette metri */
-  ctx.fillStyle = '#182818'; ctx.font = '9px monospace';
+  ctx.fillStyle = '#aaa'; ctx.font = '9px monospace';
   for (var i=0; i<=AREA; i+=2) {
     var p=w2c(i,0); ctx.fillText(i+'m', p.x-8, p.y+14);
     var q=w2c(0,i); ctx.fillText(i+'m', q.x-20, q.y+3);
@@ -587,12 +587,12 @@ function drawMap() {
   var base = w2c(0,0);
   ctx.fillStyle = '#ffaa00';
   ctx.beginPath(); ctx.arc(base.x, base.y, 6, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#664400'; ctx.font = '9px monospace';
+  ctx.fillStyle = '#996600'; ctx.font = '9px monospace';
   ctx.fillText('BASE', base.x+9, base.y+4);
 
   /* Traccia */
   if (trail.length > 1) {
-    ctx.strokeStyle = 'rgba(0,255,65,.18)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(26,158,63,.4)'; ctx.lineWidth = 2;
     ctx.beginPath();
     var p0 = w2c(trail[0].x, trail[0].y); ctx.moveTo(p0.x, p0.y);
     for (var i=1; i<trail.length; i++) {
