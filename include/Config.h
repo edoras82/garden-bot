@@ -7,12 +7,23 @@
 // ================================================================
 
 // --- WiFi --------------------------------------------------------
+#ifdef WOKWI_SIM
+// Simulazione Wokwi: rete virtuale automatica, nessuna password
 namespace wifi_cfg {
-  constexpr char SSID[]     = "NomeReteWiFi";   // <-- inserisci il tuo SSID
-  constexpr char PASSWORD[] = "PasswordWiFi";   // <-- inserisci la tua password
-  constexpr char HOSTNAME[] = "garden-bot";     // mDNS: garden-bot.local
+  constexpr char SSID[]     = "Wokwi-GUEST";
+  constexpr char PASSWORD[] = "";
+  constexpr char HOSTNAME[] = "garden-bot";
   constexpr uint16_t HTTP_PORT = 80;
 }
+#else
+// Hardware reale: inserisci qui le tue credenziali WiFi di casa
+namespace wifi_cfg {
+  constexpr char SSID[]     = "NomeReteWiFi";   // <-- modifica
+  constexpr char PASSWORD[] = "PasswordWiFi";   // <-- modifica
+  constexpr char HOSTNAME[] = "garden-bot";
+  constexpr uint16_t HTTP_PORT = 80;
+}
+#endif
 
 // --- I2C bus condiviso (BNO055, INA219, VL53L0X, OLED SSD1306) --
 namespace i2c_pins {

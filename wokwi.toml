@@ -1,4 +1,9 @@
 [wokwi]
 version = 1
-firmware = '.pio/build/esp32-s3-devkitc-1/firmware.bin'
-elf      = '.pio/build/esp32-s3-devkitc-1/firmware.elf'
+firmware = '.pio/build/wokwi/firmware.bin'
+elf      = '.pio/build/wokwi/firmware.elf'
+
+# Port forwarding: apri http://localhost:8080 nel browser per la dashboard
+[[net.forward]]
+from = "localhost:8080"
+to   = "target:80"

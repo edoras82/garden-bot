@@ -34,7 +34,7 @@ String DisplayManager::formatTime(unsigned long ms) {
   unsigned long s = ms / 1000;
   unsigned long h = s / 3600; s %= 3600;
   unsigned long m = s / 60;   s %= 60;
-  char buf[10];
+  char buf[12];
   snprintf(buf, sizeof(buf), "%02lu:%02lu:%02lu", h, m, s);
   return String(buf);
 }

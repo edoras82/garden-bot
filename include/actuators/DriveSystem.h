@@ -54,5 +54,6 @@ private:
   void setRight(int16_t pwm);
   void ledcSetup_();
 
-  static DriveSystem* instance_;
+public:
+  static DriveSystem* instance_;  // accesso necessario agli ISR globali
 };
