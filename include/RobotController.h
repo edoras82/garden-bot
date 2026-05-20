@@ -81,6 +81,7 @@ private:
   unsigned long sessionStartMs_ = 0;
   unsigned long lastSenseMs_    = 0;
   unsigned long lastDisplayMs_  = 0;
+  unsigned long lastJsonMs_     = 0;
 
   // Pulsante
   bool lastBtnReading_ = true;

@@ -2,8 +2,4 @@
 version = 1
 firmware = '.pio/build/wokwi/firmware.bin'
 elf      = '.pio/build/wokwi/firmware.elf'
-
-# Port forwarding: apri http://localhost:8080 nel browser per la dashboard
-[[net.forward]]
-from = "localhost:8000"
-to   = "target:80"
+rfc2217ServerPort = 4000

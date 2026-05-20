@@ -212,6 +212,27 @@ void RobotController::update(unsigned long nowMs) {
 
   webServer_.update(nowMs);
 
+  // Output JSON ogni secondo — letto dal monitor Python via RFC2217 serial
+  if (nowMs - lastJsonMs_ >= 1000) {
+    lastJsonMs_ = nowMs;
+    Pose p = drive_.getPose();
+    Serial.printf(
+      "{\"state\":\"%s\",\"battery\":%d,\"bag\":%d,\"x\":%.2f,\"y\":%.2f,\"heading\":%d,\"session_ms\":%lu}\n",
+      getStateName(), (int)battery_.getPercent(), bag_.getPercent(),
+      p.x, p.y, (int)p.heading, getSessionMs()
+    );
+  }
+
+  // Comandi da Serial (monitor Python → handleCommand)
+  if (Serial.available()) {
+    String cmd = Serial.readStringUntil('\n');
+    cmd.trim();
+    if (cmd.length() > 0) {
+      Serial.printf("[cmd] ricevuto: %s\n", cmd.c_str());
+      handleCommand(cmd.c_str());
+    }
+  }
+
   bool pressed = buttonPressed(nowMs);
 
   // Stop universale da pulsante
